@@ -16,69 +16,72 @@
 </head>
 
 <body>
-    <header>
-        <nav class="navbar navbar-expand-lg bg-body-tertiary">
-            <div class="container-fluid">
-                <a class="navbar-brand" href="main.html"><img src="img/favicon.svg" alt="Логотип">
-                    <h2>НОВОСТИ</h2>
-                </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                    data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
-                    aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+    <div class="container">
+        <header>
+            <nav class="navbar navbar-expand-lg bg-body-tertiary">
+                <div class="container-fluid">
+                    <a class="navbar-brand d-inline-flex align-items-center" href="main.html">
+                        <img class="d-inline-block align-text-top me-2 py-auto" src="img/favicon.svg" alt="Логотип">
+                        НОВОСТИ
+                    </a>
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                        <ul class="navbar-nav ms-auto me-4 mb-2 mb-lg-0">
 
-                        <li class="nav-item">
-                            <a class="nav-link" href="articles">Статьи</a>
-                        </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="articles">Статьи</a>
+                            </li>
 
-                        <li class="nav-item">
-                            <a class="nav-link" href="#">О нас</a>
-                        </li>
-                        <li class="nav-item dropdown">
-                            <?php if($user): ?>
-                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
-                                    aria-expanded="false">
-                                    Пользователь: <?=  $user ? $user->getNickname() : '' ?>
-                                </a>
-                                <ul class="dropdown-menu">
-                                    <li><a class="dropdown-item" href="user/logout">Выход</a></li>
-                                </ul>
-                            <?php else: ?>
-                                <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
-                                    aria-expanded="false">
-                                    Профиль <?=  $user ? $user->getNickname() : '' ?>
-                                </a>
-                                <ul class="dropdown-menu">
-                                    <li><a class="dropdown-item" href="user/register">Регистрация</a></li>
-                                    <li><a class="dropdown-item" href="user/login">Авторизация</a></li>
-                                </ul>
-                            <?php endif ?>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">О нас</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <?php if ($user): ?>
+                                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                                        aria-expanded="false">
+                                        Пользователь: <?= $user ? $user->getNickname() : '' ?>
+                                    </a>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" href="user/logout">Выход</a></li>
+                                    </ul>
+                                <?php else: ?>
+                                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                                        aria-expanded="false">
+                                        Профиль <?= $user ? $user->getNickname() : '' ?>
+                                    </a>
+                                    <ul class="dropdown-menu">
+                                        <li><a class="dropdown-item" href="user/register">Регистрация</a></li>
+                                        <li><a class="dropdown-item" href="user/login">Авторизация</a></li>
+                                    </ul>
+                                <?php endif ?>
 
 
-                        </li>
-                    </ul>
-                    <form class="d-flex" role="search" action="article/search">
-                        <input class="form-control me-2" type="search" placeholder="Поиск..." aria-label="Search" name="q" />
-                        <button class="btn btn-dark" type="submit">Найти</button>
-                    </form>
+                            </li>
+                        </ul>
+                        <form class="d-flex" role="search" action="article/search">
+                            <input class="form-control me-2" type="search" placeholder="Поиск..." aria-label="Search" name="q" />
+                            <button class="btn btn-dark" type="submit">Найти</button>
+                        </form>
+                    </div>
                 </div>
-            </div>
-        </nav>
-    </header>
+            </nav>
+        </header>
 
-    <main class="container pt-3 pb-3">
-        <?= $content  ?>
-    </main>
+        <main class="container pt-3 pb-3">
+            <?= $content  ?>
+        </main>
 
-    <footer>
-        <h2>Контакты:</h2>
-        <h3>+7(123)-456-78-90</h3>
-        <h3>example@gmail.com</h3>
-        <h3>2026 &copy;</h3>
-    </footer>
+        <footer>
+            <h2>Контакты:</h2>
+            <h3>+7(123)-456-78-90</h3>
+            <h3>example@gmail.com</h3>
+            <h3>2026 &copy;</h3>
+        </footer>
+    </div>
 </body>
 
 </html>

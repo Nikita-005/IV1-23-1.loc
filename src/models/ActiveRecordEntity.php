@@ -4,7 +4,7 @@ namespace src\models;
 
 use src\services\Db;
 
-abstract class ActiveRecordEntity
+abstract class ActiveRecordEntity implements \JsonSerializable
 {
     protected $id;
 
@@ -112,6 +112,10 @@ abstract class ActiveRecordEntity
         $searchString = "'%$searchString%'";
         $table = static::getTableName();
         return $db->query("SELECT * FROM `$table` WHERE $column LIKE $searchString", [], static::class);
+    }
+    public function jsonSerialize():mixed
+    {
+        return $this->getRelectorProperties();
     }
     abstract protected static function getTableName(): string;
 }

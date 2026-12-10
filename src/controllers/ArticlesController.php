@@ -7,6 +7,7 @@ use src\models\Users;
 use src\exceptions\NotFoundException;
 use src\exceptions\UnauthorizedException;
 use src\exceptions\InvalidArgumentException;
+use const \BASEURL;
 class ArticlesController extends Controller
 {
     public function index()
@@ -53,7 +54,7 @@ class ArticlesController extends Controller
         if(!empty($_POST)){
             try {
                 $article = Article::create($_POST, $_FILES['img'], $this->user);
-                header('Location: ' . BASEURL . 'article/{$article->getId()}');
+                header('Location: ' . BASEURL . "article/{$article->getId()}");
                 exit;
             } catch (InvalidArgumentException $e){
                 $this->view->renderHtml('articles/add.php', ['error' => $e->getMessage()]);
